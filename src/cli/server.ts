@@ -62,6 +62,24 @@ export async function startProxyServer(options: ProxyServerOptions) {
     next();
   });
   
+  // Dashboard endpoint (before proxy middleware)
+  if (dashboard) {
+    app.get('/dev-proxy-dashboard', (req: any, res: any) => {
+      const html = generateDashboardHTML(requestLogs, targetUrl);
+      res.send(html);
+    });
+  }
+  
+  // Health check endpoint
+  app.get('/dev-proxy-health', (req: any, res: any) => {
+    res.json({
+      status: 'healthy',
+      targetUrl,
+      uptime: process.uptime(),
+      requestCount: requestLogs.length
+    });
+  });
+  
   // Proxy middleware - simple forward to target
   app.use('/', async (req: any, res: any) => {
     try {
@@ -110,24 +128,6 @@ export async function startProxyServer(options: ProxyServerOptions) {
         res.status(500).json({ error: 'Proxy error', message: error.message });
       }
     }
-  });
-  
-  // Dashboard endpoint
-  if (dashboard) {
-    app.get('/dev-proxy-dashboard', (req: any, res: any) => {
-      const html = generateDashboardHTML(requestLogs, targetUrl);
-      res.send(html);
-    });
-  }
-  
-  // Health check endpoint
-  app.get('/dev-proxy-health', (req: any, res: any) => {
-    res.json({
-      status: 'healthy',
-      targetUrl,
-      uptime: process.uptime(),
-      requestCount: requestLogs.length
-    });
   });
   
   // Start server

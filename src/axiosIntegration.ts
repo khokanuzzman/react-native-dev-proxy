@@ -1,4 +1,4 @@
-import axios, { AxiosInstance, AxiosRequestConfig } from 'axios';
+import axios, { AxiosInstance } from 'axios';
 import { rewriteUrl } from './proxyRewriter';
 import { ProxyOptions } from './types';
 import chalk from 'chalk';

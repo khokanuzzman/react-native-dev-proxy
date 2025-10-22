@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>React Native Dev Proxy - Web Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #007AFF 0%, #5856D6 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .title {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        .strategy-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .strategy-btn {
+            padding: 10px 20px;
+            border: 2px solid #007AFF;
+            background: white;
+            color: #007AFF;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        .strategy-btn.active {
+            background: #007AFF;
+            color: white;
+        }
+        
+        .strategy-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,122,255,0.3);
+        }
+        
+        .test-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .test-btn {
+            padding: 15px 20px;
+            background: #007AFF;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .test-btn:hover {
+            background: #0056CC;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,122,255,0.3);
+        }
+        
+        .test-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .url-display {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 4px solid #007AFF;
+        }
+        
+        .url-label {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .url-text {
+            font-family: 'Monaco', 'Menlo', monospace;
+            color: #666;
+            word-break: break-all;
+        }
+        
+        .response {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border-left: 4px solid #28a745;
+            display: none;
+        }
+        
+        .response.show {
+            display: block;
+        }
+        
+        .response.error {
+            border-left-color: #dc3545;
+        }
+        
+        .response-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .response-text {
+            font-family: 'Monaco', 'Menlo', monospace;
+            color: #666;
+            white-space: pre-wrap;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+        }
+        
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #007AFF;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .info-box {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 4px solid #2196f3;
+        }
+        
+        .info-title {
+            font-weight: bold;
+            color: #1976d2;
+            margin-bottom: 5px;
+        }
+        
+        .info-text {
+            color: #1565c0;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="title">🚀 React Native Dev Proxy</div>
+            <div class="subtitle">Web Demo - Testing URL Rewriting</div>
+        </div>
+        
+        <div class="content">
+            <div class="info-box">
+                <div class="info-title">📡 Backend Server Status</div>
+                <div class="info-text">Make sure your backend server is running on http://localhost:8000</div>
+            </div>
+            
+            <div class="section">
+                <div class="section-title">Strategy Selection</div>
+                <div class="strategy-buttons">
+                    <button class="strategy-btn active" data-strategy="auto">Auto</button>
+                    <button class="strategy-btn" data-strategy="lan">LAN</button>
+                    <button class="strategy-btn" data-strategy="tunnel">Tunnel</button>
+                </div>
+            </div>
+            
+            <div class="section">
+                <div class="section-title">Current URL</div>
+                <div class="url-display">
+                    <div class="url-label">Rewritten URL:</div>
+                    <div class="url-text" id="currentUrl">http://localhost:8000</div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <div class="section-title">Test API Calls</div>
+                <div class="test-buttons">
+                    <button class="test-btn" onclick="testAPI('/api/ping', 'GET')">Test Ping</button>
+                    <button class="test-btn" onclick="testAPI('/api/users', 'GET')">Test Users</button>
+                    <button class="test-btn" onclick="testAPI('/api/data', 'GET')">Test Data</button>
+                    <button class="test-btn" onclick="testAPI('/api/login', 'POST')">Test Login</button>
+                </div>
+            </div>
+            
+            <div class="loading" id="loading" style="display: none;">
+                <div class="spinner"></div>
+                <div>Loading...</div>
+            </div>
+            
+            <div class="response" id="response">
+                <div class="response-title">Response:</div>
+                <div class="response-text" id="responseText"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentStrategy = 'auto';
+        let currentUrl = 'http://localhost:8000';
+        
+        // Strategy buttons
+        document.querySelectorAll('.strategy-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.strategy-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentStrategy = btn.dataset.strategy;
+                updateUrl();
+            });
+        });
+        
+        function updateUrl() {
+            // Simulate URL rewriting based on strategy
+            switch(currentStrategy) {
+                case 'auto':
+                    // Simulate auto-detection (in real app, this would detect platform)
+                    currentUrl = 'http://localhost:8000';
+                    break;
+                case 'lan':
+                    // Simulate LAN IP
+                    currentUrl = 'http://192.168.1.100:8000';
+                    break;
+                case 'tunnel':
+                    // Simulate tunnel URL
+                    currentUrl = 'http://my-tunnel.ngrok.io:8000';
+                    break;
+            }
+            document.getElementById('currentUrl').textContent = currentUrl;
+        }
+        
+        async function testAPI(endpoint, method) {
+            const loading = document.getElementById('loading');
+            const response = document.getElementById('response');
+            const responseText = document.getElementById('responseText');
+            
+            loading.style.display = 'block';
+            response.classList.remove('show');
+            
+            try {
+                const url = currentUrl + endpoint;
+                const options = {
+                    method: method,
+                    headers: {
+                        'Content-Type': 'application/json',
+                    }
+                };
+                
+                if (method === 'POST') {
+                    options.body = JSON.stringify({ username: 'test', password: 'test' });
+                }
+                
+                console.log(`[DevProxy] ${method} ${url}`);
+                
+                const res = await fetch(url, options);
+                const data = await res.json();
+                
+                responseText.textContent = `✅ ${method} ${endpoint} - ${res.status}\n${JSON.stringify(data, null, 2)}`;
+                response.classList.remove('error');
+                response.classList.add('show');
+                
+            } catch (error) {
+                responseText.textContent = `❌ ${method} ${endpoint} - Error\n${error.message}`;
+                response.classList.add('error');
+                response.classList.add('show');
+            } finally {
+                loading.style.display = 'none';
+            }
+        }
+        
+        // Initialize
+        updateUrl();
+        
+        // Test backend connection on load
+        window.addEventListener('load', () => {
+            testAPI('/api/ping', 'GET');
+        });
+    </script>
+</body>
+</html>

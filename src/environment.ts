@@ -10,7 +10,7 @@ try {
   if (RNPlatform) {
     Object.assign(Platform, RNPlatform);
   }
-} catch (e) {
+} catch {
   // React Native not available, use mock
 }
 import { networkInterfaces } from 'os';

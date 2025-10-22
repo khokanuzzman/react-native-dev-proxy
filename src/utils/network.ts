@@ -70,7 +70,7 @@ export async function validateUrl(url: string, timeout: number = 5000): Promise<
     
     clearTimeout(timeoutId);
     return response.ok;
-  } catch (error) {
+  } catch {
     return false;
   }
 }
