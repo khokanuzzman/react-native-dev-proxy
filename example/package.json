@@ -10,15 +10,16 @@
     "lint": "eslint . --ext .js,.jsx,.ts,.tsx"
   },
   "dependencies": {
+    "axios": "^1.7.0",
     "react": "18.3.1",
     "react-native": "0.76.0",
-    "axios": "^1.7.0",
     "react-native-dev-proxy": "file:.."
   },
   "devDependencies": {
     "@babel/core": "^7.25.0",
     "@babel/preset-env": "^7.25.0",
     "@babel/runtime": "^7.25.0",
+    "@react-native-community/cli": "^20.0.2",
     "@react-native/eslint-config": "^0.76.0",
     "@react-native/metro-config": "^0.76.0",
     "@tsconfig/react-native": "^3.0.0",

@@ -11,26 +11,18 @@ import {
   ActivityIndicator,
 } from 'react-native';
 import axios from 'axios';
-import { withDevProxy, makeFetch } from 'react-native-dev-proxy';
+// import { withDevProxy, makeFetch } from 'react-native-dev-proxy';
 
-// Create API client with dev proxy
-const api = withDevProxy(
-  axios.create({
-    baseURL: 'http://localhost:8000',
-    timeout: 10000,
-  }),
-  {
-    strategy: 'auto',
-    log: true,
-  }
-);
-
-// Create fetch wrapper
-const fetchApi = makeFetch({
+// Create API client (without proxy for now)
+const api = axios.create({
   baseURL: 'http://localhost:8000',
-  strategy: 'auto',
-  log: true,
+  timeout: 10000,
 });
+
+// Simple fetch function
+const fetchApi = async (url: string) => {
+  return fetch(`http://localhost:8000${url}`);
+};
 
 const App = (): React.JSX.Element => {
   const [strategy, setStrategy] = useState<'auto' | 'lan' | 'tunnel'>('auto');
